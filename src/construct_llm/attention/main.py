@@ -299,7 +299,9 @@ class MultiHeadAttention(nn.Module):
         values = values.transpose(1, 2)
 
         attn_scores = queries @ keys.transpose(2, 3)
-        mask_bool = self.mask.bool()[:num_tokens, :num_tokens]  # 被截断为词元数量的掩码
+        mask_bool = self.mask.bool()[
+            :num_tokens, :num_tokens
+        ]  # 把掩码"裁剪"到与当前输入的 token 数量匹配
 
         attn_scores.masked_fill_(mask_bool, -torch.inf)
 
@@ -315,3 +317,12 @@ class MultiHeadAttention(nn.Module):
         context_vec = self.out_proj(context_vec)  # 可选的线性投影
 
         return context_vec
+
+
+# 用法同CausalAttention
+torch.manual_seed(123)
+batch_size, context_length, d_in = batch.shape
+d_out = 2
+mha = MultiHeadAttention(d_in, d_out, context_length, 0.0, num_heads=2)
+context_vecs = mha(batch)
+print("context_vecs:", context_vecs, "context_vecs.shape:", context_vecs.shape)

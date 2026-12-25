@@ -83,8 +83,9 @@ dataloader = create_dataloader_v1(
 )
 data_iter = iter(dataloader)
 inputs, targets = next(data_iter)
-print("Token IDs:\n", inputs)  # 词元ID张量为8*4, 即batch_size*max_length
+print("Token IDs (inputs):\n", inputs)  # 词元ID张量为8*4, 即batch_size*max_length
 print("\nInputs shape:\n", inputs.shape)
+print("\ntargets:\n", targets, "\ntargets.shape:\n", targets.shape)
 
 token_embeddings = token_embedding_layer(inputs)
 print("token_embeddings:\n", token_embeddings)
