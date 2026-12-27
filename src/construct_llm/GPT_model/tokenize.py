@@ -29,7 +29,7 @@ print("Output shape:", logits.shape, "logits: ", logits)
 torch.manual_seed(123)
 torch.set_printoptions(sci_mode=False)  # 关闭科学计数法
 batch_example = torch.randn(2, 5)
-layer = nn.Sequential(nn.Linear(5, 6), nn.ReLu())
+layer = nn.Sequential(nn.Linear(5, 6), nn.ReLU())
 out = layer(batch_example)
 print("out:", out)
 mean = out.mean(dim=-1, keepdim=True)
