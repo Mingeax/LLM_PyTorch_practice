@@ -15,9 +15,10 @@ batch = torch.stack(batch, dim=0)
 print(batch)
 
 
-from GPT_cfg import GPT_CONFIG_124M
 from main import DummyGPTModel
 from torch import nn
+
+from src.construct_llm.GPT_model.GPT_cfg import GPT_CONFIG_124M
 
 torch.manual_seed(123)
 model = DummyGPTModel(GPT_CONFIG_124M)
@@ -26,7 +27,7 @@ print("Output shape:", logits.shape, "logits: ", logits)
 
 # 归一化后均值为0, 方差为1
 torch.manual_seed(123)
-torch.set_printoptions(sci_mode=False) # 关闭科学计数法
+torch.set_printoptions(sci_mode=False)  # 关闭科学计数法
 batch_example = torch.randn(2, 5)
 layer = nn.Sequential(nn.Linear(5, 6), nn.ReLu())
 out = layer(batch_example)
